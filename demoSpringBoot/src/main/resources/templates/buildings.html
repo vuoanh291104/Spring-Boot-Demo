@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Building Management</title>
+</head>
+<body>
+<h1>Building Management</h1>
+
+<form th:action="@{/buildings}" th:object="${building}" method="post">
+    <div>
+        Name: <input type="text" th:field="*{name}" />
+        <div th:if="${#fields.hasErrors('name')}" th:errors="*{name}" style="color:red"></div>
+    </div>
+
+    <div>
+        Street: <input type="text" th:field="*{street}" />
+        <div th:if="${#fields.hasErrors('street')}" th:errors="*{street}" style="color:red"></div>
+    </div>
+
+    <div>
+        District: <input type="text" th:field="*{district}" />
+        <div th:if="${#fields.hasErrors('district')}" th:errors="*{district}" style="color:red"></div>
+    </div>
+
+    <div>
+        City: <input type="text" th:field="*{city}" />
+        <div th:if="${#fields.hasErrors('city')}" th:errors="*{city}" style="color:red"></div>
+    </div>
+
+    <button type="submit">Add Building</button>
+</form>
+
+<table border="1">
+    <thead>
+    <tr><th>ID</th><th>Name</th><th>Street</th><th>District</th><th>City</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+    <tr th:each="building : ${buildings}">
+        <td th:text="${building.id}"></td>
+        <td th:text="${building.name}"></td>
+        <td th:text="${building.street}"></td>
+        <td th:text="${building.district}"></td>
+        <td th:text="${building.city}"></td>
+        <td>
+            <a th:href="@{'/buildings/edit/' + ${building.id}}">Edit</a> |
+            <a th:href="@{'/buildings/delete/' + ${building.id}}">Delete</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
